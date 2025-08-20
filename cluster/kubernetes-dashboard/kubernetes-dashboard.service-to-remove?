@@ -1,0 +1,15 @@
+[Unit]
+Description=Port-forward Kubernetes Dashboard to host:8080
+After=minikube.service
+Requires=minikube.service
+
+[Service]
+Type=simple
+User=server_admin
+Environment="HOME=/home/server_admin"
+ExecStart=/usr/local/bin/kubectl -n kubernetes-dashboard port-forward service/kubernetes-dashboard 8080:80 --address=0.0.0.0
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

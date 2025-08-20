@@ -1,0 +1,37 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: vault-unsealer
+  namespace: vault
+spec:
+  template:
+    spec:
+      containers:
+        - name: unsealer
+          image: curlimages/curl
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              for i in 1 2 3; do
+                curl -s --request PUT \
+                  --data "{\"key\": \"$UNSEAL_KEY$i\"}" \
+                  http://vault.vault.svc.cluster.local:8200/v1/sys/unseal
+              done
+              echo "Vault unsealed."
+          env:
+            - name: UNSEAL_KEY1
+              valueFrom:
+                secretKeyRef:
+                  name: vault-unseal
+                  key: key1
+            - name: UNSEAL_KEY2
+              valueFrom:
+                secretKeyRef:
+                  name: vault-unseal
+                  key: key2
+            - name: UNSEAL_KEY3
+              valueFrom:
+                secretKeyRef:
+                  name: vault-unseal
+                  key: key3
+      restartPolicy: OnFailure

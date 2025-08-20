@@ -1,0 +1,40 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: vault-init
+  namespace: vault
+spec:
+  template:
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: vault-init
+      containers:
+        - name: init-vault
+          image: hashicorp/vault
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "Checking Vault status..."
+              if vault status | grep -q 'Initialized.*true'; then
+                echo "Vault is already initialized."
+                exit 0
+              fi
+
+              echo "Initializing Vault..."
+              vault operator init > /tmp/init.txt
+
+              key1=$(grep 'Unseal Key 1:' /tmp/init.txt | awk '{print $4}')
+              key2=$(grep 'Unseal Key 2:' /tmp/init.txt | awk '{print $4}')
+              key3=$(grep 'Unseal Key 3:' /tmp/init.txt | awk '{print $4}')
+              token=$(grep 'Initial Root Token:' /tmp/init.txt | awk '{print $NF}')
+
+              echo "🔐 Vault initialized!"
+              echo "Unseal Key 1: $key1"
+              echo "Unseal Key 2: $key2"
+              echo "Unseal Key 3: $key3"
+              echo "Root Token  : $token"
+
+              echo "✅ Vault initialized and keys stored."
+          env:
+            - name: VAULT_ADDR
+              value: http://vault.vault.svc.cluster.local:8200

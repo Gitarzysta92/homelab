@@ -1,0 +1,69 @@
+.
+├── azure-agent
+│   └── commands.md
+├── azure-pipelines.yml
+├── cluster
+│   ├── hashi-corp-vault
+│   │   ├── adding-secrects.md
+│   │   ├── commands.md
+│   │   ├── hash-corp-vault.setup.sh
+│   │   ├── values.yaml
+│   │   ├── vault-auth-service-account.yaml
+│   │   ├── vault-authentication.md
+│   │   ├── vault-ingress.yaml
+│   │   ├── vault-unseal.md
+│   │   └── vault-unsealer
+│   │       ├── commands.md
+│   │       ├── hash-corp-vault.setup.sh
+│   │       ├── vault-init-rbac.yaml
+│   │       ├── vault-initializer-job.yaml
+│   │       └── vault-unsealer-job.yaml
+│   ├── kube-prometheus-stack
+│   │   ├── grafana-doc.md
+│   │   ├── grafana-ingress.yaml
+│   │   ├── prometheus-ingress.yaml
+│   │   └── prometheus.setup.sh
+│   ├── kubernetes-dashboard
+│   │   ├── kubernetes-dashboard-ingress.yaml
+│   │   ├── kubernetes-dashboard.service-to-remove?
+│   │   ├── kubernetes-dashboard.setup.deprecated.sh
+│   │   └── kubernetes-dashboard.setup.sh
+│   ├── open-search
+│   │   ├── open-search-ingress.yaml
+│   │   └── open-search.setup.sh
+│   └── rabbit-mq
+│       ├── commands.md
+│       ├── rabbit-mq-ingress.yaml
+│       ├── rabbit-mq.setup.sh
+│       └── values.yaml
+├── docker
+│   └── doc.md
+├── helm
+│   └── doc.md
+├── home-lab.setup.sh
+├── kubectl
+│   └── doc.md
+├── kubernetes
+│   ├── commands.md
+│   └── minicube
+│       ├── minicube.install.sh
+│       ├── minicube.service
+│       └── minicube.setup.sh
+├── linux-server
+│   ├── dnsmasq
+│   │   ├── dnsmasq.setup.sh
+│   │   ├── doc.md
+│   │   └── homelab.conf
+│   └── linux.md
+├── nginx
+│   ├── commands.md
+│   └── minikube.nginx.conf
+├── tailscale
+│   └── doc.md
+├── tree.txt
+└── ubuntu-node-exporter
+    ├── commands.md
+    ├── ubuntu-node-exporter.md
+    └── ubuntu-node-exporter.service
+
+19 directories, 48 files

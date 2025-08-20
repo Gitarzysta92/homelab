@@ -1,0 +1,17 @@
+[Unit]
+Description=Start Minikube with Docker Driver
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=server_admin
+Environment="HOME=/home/server_admin"
+ExecStart=/usr/local/bin/minikube start
+ExecStop=/usr/local/bin/minikube stop
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

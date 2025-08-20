@@ -1,0 +1,17 @@
+trigger:
+  branches:
+    include:
+      - main
+
+variables:
+  IMAGE_NAME: rabbitmq-producer
+  IMAGE_TAG: latest
+
+pool:
+  name: 'Local Server Pool'
+
+steps:
+  - script: |
+      chmod +x ./home-lab.setup.sh
+      ./home-lab.setup.sh
+    displayName: 'Run home-lab.setup.sh script'
